@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>박소영 · ROYAL&CO.</title>
+<meta name="description" content="박소영 본부장, 문화사업본부 · ROYAL&CO. 디지털 명함">
+<meta property="og:title" content="박소영 · ROYAL&CO.">
+<meta property="og:description" content="본부장, 문화사업본부 / Head of Arts and Culture">
+<link rel="icon" href="r-symbol-black.png">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<style>
+:root{--paper:#e8e1d0;--ink:#231f20}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#d9d2c1;color:var(--ink);font-family:"General Sans","Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.scene{width:min(78vw,340px,calc((100svh - 150px)*.646));aspect-ratio:801/1240;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.scene.flip .card{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 34px rgba(35,31,32,.22);container-type:inline-size;overflow:hidden}
+.back{transform:rotateY(180deg)}
+/* 앞면: 가로폭(cqw) 기준 비례 */
+.front .name{position:absolute;left:13.5cqw;top:6.5cqw;font-size:5.9cqw;line-height:1.25;font-weight:500}
+.front .name b{display:block;font-weight:600;font-size:6.3cqw}
+.front .role{position:absolute;left:13.5cqw;top:28cqw;font-size:4.5cqw;line-height:1.32}
+.front .role span{display:block}
+.front .info{position:absolute;left:13.5cqw;top:55cqw;font-size:4.5cqw;line-height:1.33;white-space:nowrap}
+.front .info div{display:block}
+.front .tags{position:absolute;left:83cqw;top:55cqw;font-size:3.8cqw;line-height:1.75;text-align:center}
+.front .tags span{display:block;height:6.1cqw;line-height:6.1cqw}
+.front .wm{position:absolute;left:13.5cqw;bottom:11cqw;width:75cqw}
+.front a{color:inherit;text-decoration:none}
+.back .txt{position:absolute;left:0;top:0;width:136cqw;transform-origin:0 0;transform:translate(90cqw,12cqw) rotate(90deg);
+  font-size:16.5cqw;line-height:1.1;font-weight:500;letter-spacing:-.015em;white-space:nowrap}
+.back .r{position:absolute;left:11.5cqw;bottom:11cqw;width:13cqw;transform:rotate(90deg)}
+.hint{font-size:12px;opacity:.5;letter-spacing:.02em}
+.actions{width:min(78vw,340px);display:flex;flex-direction:column;gap:10px}
+.btn{display:block;text-align:center;text-decoration:none;font:500 15px/1 inherit;font-family:inherit;padding:16px 0;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:active{opacity:.75}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+</style>
+</head>
+<body>
+<div class="scene" id="scene" role="button" aria-label="명함 앞뒤 전환" tabindex="0">
+  <div class="card">
+    <div class="face front">
+      <div class="name">박소영<b>Soyoung Park</b></div>
+      <div class="role"><span>본부장, 문화사업본부</span><span>Head of Arts and Culture</span></div>
+      <div class="info">
+        <div><a href="tel:+disabled" id="tel">+82 2 3218 6425</a></div>
+        <div>+82 2 548 1501</div>
+        <div><a href="mailto:sp@iroyal.kr">sp@iroyal.kr</a></div>
+        <div>서울시 강남구 논현로 709</div>
+        <div>로얄앤코 서울사옥 3F</div>
+        <div>709 Nonhyeon-ro 3F,</div>
+        <div>Gangnam-gu, Seoul, Korea</div>
+      </div>
+      <div class="tags"><span>T</span><span>F</span><span>E</span><span>A</span></div>
+      <img class="wm" src="wordmark-black.png" alt="ROYAL&CO.">
+    </div>
+    <div class="face back">
+      <div class="txt">Loud Music,<br>Long Shower,<br>Deep<br>Thoughts</div>
+      <img class="r" src="r-symbol-black.png" alt="R">
+    </div>
+  </div>
+</div>
+<div class="hint">카드를 누르면 뒷면이 보입니다</div>
+<div class="actions">
+  <a class="btn primary" href="soyoung-park.vcf" download="박소영_ROYALnCO.vcf">연락처에 저장</a>
+  <div class="row">
+    <a class="btn" href="tel:+82232186425">전화</a>
+    <a class="btn" href="mailto:sp@iroyal.kr">메일</a>
+  </div>
+</div>
+<script>
+const s=document.getElementById('scene');
+const t=()=>s.classList.toggle('flip');
+s.addEventListener('click',e=>{if(e.target.closest('a'))return;t()});
+s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+document.getElementById('tel').href='tel:+82232186425';
+</script>
+</body>
+</html>
